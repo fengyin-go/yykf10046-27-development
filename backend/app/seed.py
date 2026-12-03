@@ -169,6 +169,7 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
   '登记编号': 'PRED-0003',
   '负责人': '预测结果样例3',
   '附注': '预测结果样例3'}],
+    "attribution": [],
     "confidence": [{'id': 1,
   'status': '草稿',
   'pending': True,

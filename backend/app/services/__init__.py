@@ -7,6 +7,7 @@ from app.services.category import CategoryService
 from app.services.annotation import AnnotationService
 from app.services.model import ModelService
 from app.services.prediction import PredictionService
+from app.services.attribution import AttributionService
 from app.services.confidence import ConfidenceService
 from app.services.review import ReviewService
 from app.services.feedback import FeedbackService
@@ -29,6 +30,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "annotation": AnnotationService(),
     "model": ModelService(),
     "prediction": PredictionService(),
+    "attribution": AttributionService(),
     "confidence": ConfidenceService(),
     "review": ReviewService(),
     "feedback": FeedbackService(),

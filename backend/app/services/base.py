@@ -64,6 +64,25 @@ class BaseModuleService:
         rows.append(entry)
         return entry, []
 
+    def update_entry(
+        self, entry_id: int, values: dict[str, Any]
+    ) -> tuple[dict[str, Any] | None, list[str]]:
+        """按字段名更新记录；只接受 LIST_FIELDS 里的字段，必填字段不许清空。"""
+        with store.edit(self.MODULE):
+            entry = store.find(self.MODULE, entry_id)
+            if entry is None:
+                return None, [f"{self.ENTITY} {entry_id} 不存在或已归档"]
+            missing = [
+                field for field in self.REQUIRED_FIELDS
+                if field in values and not str(values.get(field) or "").strip()
+            ]
+            if missing:
+                return None, [f"缺少必填字段：{'、'.join(missing)}"]
+            for field in self.LIST_FIELDS:
+                if field in values:
+                    entry[field] = values[field]
+            return entry, []
+
     def run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
         with store.edit(self.MODULE):
             return self._run_action(entry_id, action)
